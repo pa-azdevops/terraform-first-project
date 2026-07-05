@@ -11,14 +11,14 @@ terraform{
 
 # Configure the Azure providers features
 provider "azurerm" {
-    subscription_id = aa8b1c80-fe13-4956-ac37-349d3f9b3d97"
+    subscription_id = "aa8b1c80-fe13-4956-ac37-349d3f9b3d97"
     features {}
 }
 
 #create a resource group
 resource "azurerm_resource_group" "main" {
-    name     = "rg-terraform-demo"
-    location = "West US 2"
+    name     = var.resource_group_name
+    location = var.location
     tags     = {
         environment = "dev"
         project     = "terraform-demo"
@@ -30,11 +30,11 @@ resource "azurerm_virtual_network" "main" {
     name                = "vnet"
     location            = azurerm_resource_group.main.location
     resource_group_name = azurerm_resource_group.main.name
-    address_space       = ["10.0.0.0/24"]
+    address_space       = var.address_space
 
-    tags = {
-         managed_by = "terraform"
-         cost_center = "engineering"
-         owner       = "dev-team"
-    }
+    tags =  merge(var.tags, {
+        
+        project_code   = "233323"
+    })
+
 }

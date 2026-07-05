@@ -46,6 +46,6 @@ variable "subnet_address_prefix" {
 
 variable "project_name" {
   type        = string
-  default     = "terraform-demo"
+  
   description = "The name of the Azure project."
 }
