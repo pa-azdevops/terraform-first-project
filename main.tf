@@ -7,6 +7,13 @@ terraform{
             version = "~> 4.20.0"
         }
     }
+
+    backend "azurerm" {
+      resource_group_name  = "terraform-state-rg"
+      storage_account_name  = "tfstatedev0202"
+      container_name        = "tfstate"
+      key                   = "terraform.tfstate"
+    }
 }
 
 # Configure the Azure providers features
@@ -18,7 +25,7 @@ locals {
   environment_config = {
     default = {
         vm_size = "Standard_B1ms"
-        vm_count = 1
+        vm_count = 2
     }
 
     dev = {
