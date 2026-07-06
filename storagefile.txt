@@ -1,0 +1,17 @@
+az group create -l eastus -n terraform-state-rg
+
+az storage account create  -n tfstatedev0202 -r terraform-state-rg
+
+az storage account create  -n tfstatedev02 -g terr
+aform-state-rg --sku Standard_LRS --encryption-services blob -l eastus
+
+
+az storage account create  -n tfstatedev0202 -g terraform-state-rg --sku Standard_LRS --encryption-services blob -l eastus
+
+
+az storage  container create  --name tfstate --account-name tfstatedev0202
+
+az storgae account blob-service-properties update --resource-group terraform-state-rg --account-name  tfstatedev0202 --enable-versioning true
+
+
+az storage account blob-service-properties update --resource-group terraform-state-rg --account-name tfstatedev0202 --enable-delete-retention true --delete-retention-days 14 --enable-container-delete-retention true --container-delete-retention-days 9
