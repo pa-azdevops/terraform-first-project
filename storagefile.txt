@@ -15,3 +15,12 @@ az storgae account blob-service-properties update --resource-group terraform-sta
 
 
 az storage account blob-service-properties update --resource-group terraform-state-rg --account-name tfstatedev0202 --enable-delete-retention true --delete-retention-days 14 --enable-container-delete-retention true --container-delete-retention-days 9
+
+
+find the state locking
+
+az storage blob list --container-name tfstate --account-name tfstatedev0202 --query "[?name=='terraform.tfstate'].{Version:versionID,LastModified:properties.lastmodified,Size:properties.contentLenght,isCurrentVersion:isCurrentVersion}" --include v --output table
+
+az storage blob download --container-name tfstate --account-name tfstatedev0202 --version-id "" --file restore_state.json --name terraform.tfstate
+
+there is one for upoad also 
