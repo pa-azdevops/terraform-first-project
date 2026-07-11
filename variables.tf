@@ -1,3 +1,9 @@
+variable "team_name" {
+  type        = string
+  default     = "team1"
+  description = "The name of the Azure team."
+}
+
 variable "location" {
   type        = string
   default     = "West US 2"
@@ -19,9 +25,7 @@ variable "resource_group_name" {
 variable "tags" {
   type        = map(string)
   default     = {
-     managed_by = "terraform"
-     cost_center = "engineering"
-     owner       = "dev-team"
+     
   }
   description = "A map of tags to assign to resources."
 }
@@ -39,13 +43,17 @@ variable "address_space" {
 }
 
 variable "subnet_address_prefix" {
-  type        = string
-  default     = "10.0.0.0/24"
+  type        = list(string)
+  default     = ["10.0.0.0/24"]
   description = "The address prefix for the Azure subnet."
 }
 
-variable "project_name" {
-  type        = string
-  
-  description = "The name of the Azure project."
+variable "vm_size" {
+  type    = string
+  default = "Standard_B1s"
+}
+
+variable "vm_count" {
+  type    = number
+  default = 1
 }
