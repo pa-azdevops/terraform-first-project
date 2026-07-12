@@ -57,3 +57,24 @@ variable "vm_count" {
   type    = number
   default = 1
 }
+
+# Database configuration
+variable "database_password" {
+  description = "The password for the database administrator."
+  type        = string
+  sensitive   = true
+  default     = "P@ssw0rd1234"
+}
+
+variable "database_sku" {
+  description = "The SKU for the database."
+  type        = string
+  default     = "Basic"
+}
+
+# Web App configuration
+variable "app_service_sku" {
+  description = "The SKU for the App Service plan."
+  type        = string
+  default     = "B1"
+}
